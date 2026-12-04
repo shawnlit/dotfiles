@@ -1,0 +1,261 @@
+* {
+  font-family: "FiraCode Nerd Font", "Fira Code", monospace;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: #1a1a24;
+  color: #dcd7ba;
+  border-bottom: 2px solid #363646;
+}
+
+.modules-left {
+  padding: 4px 0 4px 12px;
+}
+
+.modules-center {
+  padding: 4px 0;
+}
+
+.modules-right {
+  padding: 4px 12px 4px 0;
+}
+
+/* Seamless Workspaces */
+#workspaces {
+  background: transparent;
+  padding: 0;
+}
+
+#workspaces button {
+  padding: 4px 11px;
+  margin: 0 2px;
+  border-radius: 8px;
+  color: #727169;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+  background: rgba(126, 156, 216, 0.15);
+  color: #dcd7ba;
+}
+
+#workspaces button.active {
+  background: rgba(126, 156, 216, 0.2);
+  color: #7e9cd8;
+  border-bottom: 2px solid #7e9cd8;
+  border-radius: 8px 8px 2px 2px;
+  font-weight: 800;
+}
+
+#workspaces button.urgent {
+  background: rgba(232, 36, 36, 0.25);
+  color: #ff5d62;
+}
+
+/* Seamless Centered Clock */
+#clock {
+  background: transparent;
+  padding: 4px 12px;
+  color: #c8c093;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+#clock:hover {
+  background: rgba(149, 127, 184, 0.16);
+  color: #dcd7ba;
+}
+
+/* Shared module spacing */
+#privacy,
+#cpu,
+#memory,
+#temperature,
+#power-profiles-daemon,
+#idle_inhibitor,
+#language,
+#backlight,
+#pulseaudio,
+#bluetooth,
+#network,
+#battery,
+#custom-notification,
+#tray {
+  padding: 4px 9px;
+  margin: 0 2px;
+  border-radius: 8px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+/* Module colors */
+#cpu {
+  color: #7fb4ca;
+}
+
+#memory {
+  color: #957fb8;
+}
+
+#temperature {
+  color: #ffa066;
+}
+
+#power-profiles-daemon {
+  color: #98bb6c;
+}
+
+#idle_inhibitor {
+  color: #e6c384;
+}
+
+#idle_inhibitor.activated {
+  background: rgba(230, 195, 132, 0.18);
+  color: #e6c384;
+}
+
+#language {
+  color: #d27e99;
+}
+
+#backlight {
+  color: #e6c384;
+}
+
+#pulseaudio {
+  color: #957fb8;
+}
+
+/* Volume Slider (GTK Scale) */
+#pulseaudio-slider {
+  padding: 0 8px;
+  margin: 0 2px;
+}
+
+#pulseaudio-slider slider {
+  min-height: 12px;
+  min-width: 12px;
+  border-radius: 50%;
+  background-color: #dcd7ba;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+#pulseaudio-slider trough {
+  min-height: 6px;
+  min-width: 85px;
+  border-radius: 4px;
+  background-color: #363646;
+}
+
+#pulseaudio-slider highlight {
+  min-width: 10px;
+  border-radius: 4px;
+  background-color: #957fb8;
+}
+
+/* Bluetooth status colors */
+#bluetooth {
+  color: #7e9cd8; /* Active/On */
+}
+
+#bluetooth.connected {
+  color: #7fb4ca;
+  background: rgba(127, 180, 202, 0.14);
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: #727169;
+}
+
+#network {
+  color: #7aa89f;
+}
+
+#battery {
+  color: #98bb6c;
+}
+
+#group-system,
+#group-audio {
+  background: transparent;
+  padding: 0 2px;
+}
+
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#power-profiles-daemon:hover,
+#idle_inhibitor:hover,
+#language:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#custom-notification:hover {
+  background: rgba(220, 215, 186, 0.08);
+}
+
+/* Notification bell */
+#custom-notification {
+  color: #7e9cd8;
+  padding: 4px 10px;
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+  background: rgba(210, 126, 153, 0.22);
+  color: #d27e99;
+  font-weight: 800;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+  color: #727169;
+}
+
+/* Status overrides */
+#battery.charging,
+#battery.plugged {
+  color: #98bb6c;
+}
+
+#battery.warning:not(.charging) {
+  color: #ffa066;
+}
+
+#battery.critical:not(.charging) {
+  background: rgba(232, 36, 36, 0.25);
+  color: #ff5d62;
+}
+
+#temperature.critical {
+  background: rgba(255, 93, 98, 0.2);
+  color: #ff5d62;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+  color: #727169;
+}
+
+tooltip {
+  background: #1a1a24;
+  border: 1px solid #54546d;
+  border-radius: 10px;
+  color: #dcd7ba;
+}
+
+tooltip label {
+  padding: 6px;
+}

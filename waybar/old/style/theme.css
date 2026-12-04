@@ -1,0 +1,30 @@
+
+/* Kanagawa-inspired color palette */
+
+@define-color bg #1f1f28;
+@define-color bg-dark #16161d;
+@define-color frame #54546d;
+@define-color border #54546d;
+
+@define-color text #dcd7ba;
+@define-color text-muted #727169;
+
+@define-color highlight #e6c384;
+@define-color seal #c34043;
+
+@define-color springBlue #7e9cd8;
+@define-color crystalBlue #7fb4ca;
+@define-color accent-alt #d27e99;
+
+@define-color waveRed #e46876;
+@define-color waveAqua2 #7aa89f;
+
+@define-color autumnGreen #76946a;
+@define-color roninYellow #e6c384;
+@define-color carpYellow #e6c384;
+
+@define-color oniViolet #957fb8;
+@define-color springViolet2 #9cabca;
+
+@define-color ok #98bb6c;
+@define-color warn #e6c384;

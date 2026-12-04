@@ -1,0 +1,232 @@
+{
+"layer": "top",
+"position": "top",
+"height": 44,
+"margin-top": 0,
+"margin-left": 0,
+"margin-right": 0,
+"spacing": 6,
+"reload_style_on_change": true,
+
+"modules-left": [
+  "hyprland/workspaces"
+],
+
+"modules-center": [
+  "clock"
+],
+
+"modules-right": [
+  "privacy",
+  "cpu",
+  "temperature",
+  "memory",
+  "power-profiles-daemon",
+  "idle_inhibitor",
+  "hyprland/language",
+  "backlight",
+  "group/audio",
+  "bluetooth",
+  "network",
+  "battery",
+  "custom/notification",
+  "tray"
+],
+
+"hyprland/workspaces": {
+  "on-click": "activate",
+  "on-scroll-up": "hyprctl dispatch workspace r-1",
+  "on-scroll-down": "hyprctl dispatch workspace r+1",
+  "all-outputs": true,
+  "active-only": false,
+  "format": "{name}",
+  "persistent-workspaces": {
+    "*": 5
+  }
+},
+
+"clock": {
+  "format": " {:%H:%M   %a %d %b}",
+  "format-alt": " {:%H:%M:%S   %d.%m.%Y}",
+  "tooltip-format": "<tt><small>{calendar}</small></tt>",
+  "calendar": {
+    "mode": "month",
+    "weeks-pos": "right",
+    "on-scroll": 1,
+    "format": {
+      "months": "<span color='#dcd7ba'><b>{}</b></span>",
+      "days": "<span color='#c8c093'>{}</span>",
+      "weeks": "<span color='#7aa89f'><b>W{}</b></span>",
+      "weekdays": "<span color='#957fb8'><b>{}</b></span>",
+      "today": "<span color='#d27e99'><b><u>{}</u></b></span>"
+    }
+  },
+  "actions": {
+    "on-click-right": "mode",
+    "on-scroll-up": "shift_up",
+    "on-scroll-down": "shift_down"
+  },
+  "interval": 1
+},
+
+"privacy": {
+  "icon-size": 16,
+  "modules": [
+    { "type": "screenshare", "tooltip": true },
+    { "type": "audio-in", "tooltip": true }
+  ]
+},
+
+"cpu": {
+  "format": " {usage}%",
+  "interval": 5,
+  "on-click": "kitty -e btop"
+},
+
+"temperature": {
+  "hwmon-path": "/sys/class/hwmon/hwmon8/temp1_input",
+  "interval": 2,
+  "critical-threshold": 80,
+  "format": " {temperatureC}°",
+  "on-click": "kitty -e btop"
+},
+
+"memory": {
+  "format": " {}%",
+  "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+  "on-click": "kitty -e btop"
+},
+
+"power-profiles-daemon": {
+  "format": "{icon}",
+  "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+  "format-icons": {
+    "default": "",
+    "performance": "",
+    "balanced": "",
+    "power-saver": ""
+  }
+},
+
+"idle_inhibitor": {
+  "format": "{icon}",
+  "format-icons": {
+    "activated": "",
+    "deactivated": ""
+  },
+  "tooltip-format-activated": "Screen stays on",
+  "tooltip-format-deactivated": "Screen locks when idle"
+},
+
+"hyprland/language": {
+  "format": " {}",
+  "format-en": "EN",
+  "format-ru": "RU",
+  "tooltip-format": "{long}"
+},
+
+"backlight": {
+  "format": "{icon} {percent}%",
+  "format-icons": ["󰃞", "󰃟", "󰃠"],
+  "on-scroll-down": "brightnessctl set 5%-",
+  "on-scroll-up": "brightnessctl set 5%+"
+},
+
+"group/audio": {
+  "orientation": "inherit",
+  "drawer": {
+    "transition-duration": 250,
+    "children-class": "audio-slider-child",
+    "transition-left-to-right": false
+  },
+  "modules": [
+    "pulseaudio",
+    "pulseaudio/slider"
+  ]
+},
+
+"pulseaudio": {
+  "scroll-step": 2,
+  "format": "{icon} {volume}%",
+  "format-bluetooth": " {volume}%",
+  "format-muted": "󰝟",
+  "format-icons": {
+    "headphone": "",
+    "headset": "",
+    "default": ["", "", ""]
+  },
+  "on-click": "pavucontrol",
+  "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+},
+
+"pulseaudio/slider": {
+  "min": 0,
+  "max": 100,
+  "orientation": "horizontal"
+},
+
+"bluetooth": {
+  "format": "󰂯",
+  "format-disabled": "󰂲",
+  "format-off": "󰂲",
+  "format-connected": "󰂱 {num_connections}",
+  "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+  "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+  "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+  "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+  "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+  "on-click": "blueman-manager",
+  "on-click-right": "rfkill toggle bluetooth"
+},
+
+"network": {
+  "format-wifi": " {signalStrength}%",
+  "format-ethernet": "󰈀",
+  "format-disconnected": "󰤮",
+  "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}\nUp: {bandwidthUpBits}  Down: {bandwidthDownBits}",
+  "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}\nUp: {bandwidthUpBits}  Down: {bandwidthDownBits}",
+  "tooltip-format-disconnected": "Disconnected",
+  "on-click": "nm-connection-editor",
+  "on-click-right": "kitty -e nmtui"
+},
+
+"battery": {
+  "states": {
+    "warning": 20,
+    "critical": 10
+  },
+  "format": "{icon} {capacity}%",
+  "format-charging": " {capacity}%",
+  "format-plugged": " {capacity}%",
+  "tooltip-format": "{timeTo}",
+  "format-icons": ["", "", "", "", ""]
+},
+
+"custom/notification": {
+  "tooltip-format": "Left: Open panel\nRight: Toggle Do Not Disturb\nMiddle: Clear all",
+  "format": "{icon} {text}",
+  "format-icons": {
+    "notification": "󱅫",
+    "none": "",
+    "dnd-notification": "",
+    "dnd-none": "",
+    "inhibited-notification": "󱅫",
+    "inhibited-none": "",
+    "dnd-inhibited-notification": "",
+    "dnd-inhibited-none": ""
+  },
+  "return-type": "json",
+  "exec-if": "command -v swaync-client",
+  "exec": "swaync-client -swb",
+  "on-click": "swaync-client -t -sw",
+  "on-click-right": "swaync-client -d -sw",
+  "on-click-middle": "swaync-client -C",
+  "escape": true
+},
+
+"tray": {
+  "icon-size": 18,
+  "spacing": 10,
+  "show-passive-items": true
+}
+}

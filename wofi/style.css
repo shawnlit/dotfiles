@@ -1,0 +1,71 @@
+* {
+  font-family: "FiraCode Nerd Font", "Fira Code", monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+window {
+  margin: 0px;
+  border: 2px solid #7e9cd8;
+  border-radius: 14px;
+  background-color: #1a1a24;
+}
+
+#outer-box {
+  margin: 14px;
+  border: none;
+  background-color: transparent;
+}
+
+#input {
+  margin: 0px 0px 12px 0px;
+  padding: 10px 14px;
+  border: 1px solid #363646;
+  border-radius: 10px;
+  color: #dcd7ba;
+  background-color: #2a2a37;
+}
+
+#input:focus {
+  border-color: #957fb8;
+  box-shadow: none;
+}
+
+#scroll {
+  margin: 0px;
+  border: none;
+}
+
+#inner-box {
+  margin: 0px;
+  border: none;
+  background-color: transparent;
+}
+
+#entry {
+  padding: 8px 12px;
+  margin: 2px 0px;
+  border-radius: 10px;
+  color: #dcd7ba;
+  background-color: transparent;
+}
+
+#entry:selected {
+  background-color: #2a2a37;
+  border: 1px solid #957fb8;
+  outline: none;
+}
+
+#text {
+  margin-left: 10px;
+  color: inherit;
+}
+
+#text:selected {
+  color: #7e9cd8;
+  font-weight: 800;
+}
+
+#img {
+  background-color: transparent;
+}
