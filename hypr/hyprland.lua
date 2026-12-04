@@ -25,6 +25,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("pgrep -x hyprpaper >/dev/null || hyprpaper")
     hl.exec_cmd("pgrep -x blueman-applet >/dev/null || blueman-applet")
     hl.exec_cmd("pgrep -x hypridle >/dev/null || hypridle")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("gnome-keyring-daemon --start --components=pkcs11,secrets,ssh")
 end)
 
 -------------------------------
