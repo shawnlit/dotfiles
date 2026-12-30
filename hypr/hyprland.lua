@@ -226,12 +226,12 @@ hl.bind(mainMod .. " + CTRL + F",
 hl.bind(mainMod .. " + SHIFT + F",
     hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
--- Screenshots (requires grim + slurp). Files go into ~/Pictures.
+-- Screenshots (requires grim + slurp + wl-clipboard). Saves to ~/Pictures and copies to clipboard.
 hl.bind("PRINT", hl.dsp.exec_cmd(
-    'mkdir -p "$HOME/Pictures" && grim "$HOME/Pictures/Screenshot-$(date +%F_%H-%M-%S).png"'
+    'mkdir -p "$HOME/Pictures" && grim - | tee "$HOME/Pictures/Screenshot-$(date +%F_%H-%M-%S).png" | wl-copy --type image/png'
 ))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd(
-    'geometry=$(slurp) && [ -n "$geometry" ] && mkdir -p "$HOME/Pictures" && grim -g "$geometry" "$HOME/Pictures/Screenshot-$(date +%F_%H-%M-%S).png"'
+    'geometry=$(slurp) && [ -n "$geometry" ] && mkdir -p "$HOME/Pictures" && grim -g "$geometry" - | tee "$HOME/Pictures/Screenshot-$(date +%F_%H-%M-%S).png" | wl-copy --type image/png'
 ))
 
 -- Scratchpad
